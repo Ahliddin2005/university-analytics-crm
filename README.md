@@ -1,0 +1,34 @@
+# University Analytics & CRM Dashboard
+
+A Go-based university analytics and management prototype that brings academic records, performance indicators and forecasting into a single web interface.
+
+## Features
+- KPI dashboards, faculty and department filters, distributions, time series and heatmaps.
+- Student profiles, semester metrics and cohort analysis.
+- Dropout risk indicators, enrollment forecasting and admission-score forecasting.
+- Linear regression and moving-average forecasting methods.
+- Student and mark entry endpoints, JWT authentication and role-related logic.
+
+## Technology
+Go · Gin · MySQL/MariaDB · JWT · HTML/CSS/JavaScript.
+
+## Database and local setup
+The repository includes `university_db.sql`, a database export with tables and demonstration records. The project author confirms that the datasets are synthetic.
+
+1. Install Go (see `go.mod`) and MySQL or MariaDB.
+2. Create a local database, then import `university_db.sql` using a local MySQL client. Review the dump's database selection before importing.
+3. Copy `.env.example` to `.env`, update `DATABASE_URL` with local credentials, and supply a unique random JWT secret of at least 32 characters.
+4. Run `go mod download` and `go run .` from the repository root.
+5. Open http://localhost:8080. Use a local synthetic test account; do not reuse a real password.
+6. Run `go test ./...` for the included tests.
+
+## Structure
+- `internal/services/` — analytics and forecasting
+- `internal/repos/` — database access
+- `internal/http/` — API routes and handlers
+- `internal/auth/` — JWT authentication
+- `static/` — browser dashboards
+- `university_db.sql` — synthetic demo database
+
+## Portfolio context
+This educational prototype illustrates academic analytics and institutional digitalization (potential SDG 4 and SDG 9 alignment). Generated cache files, executables, backups and local environment files were removed; the default JWT secret and prefilled login values were also removed. The existing demo authentication compares plaintext passwords; a production release requires password hashing, database credential migration and an authorization review. No model accuracy or institutional adoption is claimed. Full runtime tests have not been verified during the cleanup.
