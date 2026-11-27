@@ -1,0 +1,73 @@
+<svg
+  width="1920"
+  height="1080"
+  viewBox="0 0 1920 1080"
+  preserveAspectRatio="none"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EEF5FF"/>
+      <stop offset="0.52" stop-color="#E4EEFF"/>
+      <stop offset="1" stop-color="#D7E6FF"/>
+    </linearGradient>
+
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 110) rotate(90) scale(390 1120)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="glassBand" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <filter id="blurL" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="52"/>
+    </filter>
+    <filter id="blurM" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+
+    <pattern id="gridPattern" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#4E6FA6" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+
+    <pattern id="hexPattern" width="96" height="84" patternUnits="userSpaceOnUse">
+      <path d="M24 2H72L94 42L72 82H24L2 42L24 2Z" stroke="#5D77AC" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Base gradient -->
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- Subtle upper glow -->
+  <rect width="1920" height="500" fill="url(#topGlow)"/>
+
+  <!-- Low-noise geometric texture -->
+  <rect width="1920" height="1080" fill="url(#gridPattern)" opacity="0.09"/>
+  <rect width="1920" height="1080" fill="url(#hexPattern)" opacity="0.06"/>
+
+  <!-- Soft glass/fog overlays -->
+  <rect x="120" y="118" width="1680" height="128" rx="28" fill="url(#glassBand)"/>
+  <rect x="210" y="270" width="1500" height="72" rx="24" fill="#FFFFFF" opacity="0.16"/>
+  <rect x="310" y="360" width="1300" height="44" rx="18" fill="#FFFFFF" opacity="0.1"/>
+
+  <!-- Abstract depth forms (bottom) -->
+  <g filter="url(#blurL)" opacity="0.28">
+    <ellipse cx="360" cy="1010" rx="500" ry="210" fill="#7FA3D8"/>
+    <ellipse cx="1010" cy="1030" rx="620" ry="250" fill="#7295CF"/>
+    <ellipse cx="1640" cy="980" rx="420" ry="190" fill="#6A88C4"/>
+  </g>
+
+  <g filter="url(#blurM)" opacity="0.22">
+    <path d="M120 860C260 790 490 790 640 860C810 940 1040 940 1220 860C1380 785 1625 800 1800 900V1080H120V860Z" fill="#6D87BB"/>
+    <path d="M0 930C170 860 380 870 560 940C750 1015 980 1020 1180 945C1390 865 1640 860 1920 980V1080H0V930Z" fill="#88A7D6"/>
+  </g>
+
+  <!-- Very subtle indigo accents -->
+  <circle cx="1680" cy="180" r="120" fill="#5E67B8" opacity="0.07"/>
+  <circle cx="260" cy="210" r="90" fill="#6B7BC9" opacity="0.06"/>
+</svg>

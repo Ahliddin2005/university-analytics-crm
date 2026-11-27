@@ -1,0 +1,318 @@
+﻿<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Пешгӯӣ</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/js/api.js" defer></script>
+  <script src="/static/js/charts.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Воридшавӣ</h2>
+      <p class="muted">Барои дидани пешгӯӣ ворид шавед.</p>
+      <label for="login-user">Номи корбар</label>
+      <input id="login-user" placeholder="admin" value="admin" />
+      <label for="login-pass">Рамз</label>
+      <input id="login-pass" type="password" placeholder="admin123" value="admin123" />
+      <button id="login-btn" class="primary">Ворид шудан</button>
+    </div>
+  </div>
+
+  <div id="student-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2>Профили донишҷӯ</h2>
+        <button id="student-close">Пӯшидан</button>
+      </div>
+      <div id="student-loading" class="muted">Боргирӣ...</div>
+      <div id="student-content" class="hidden">
+        <div id="student-summary" class="student-summary"></div>
+        <div class="card-header">
+          <h3>Натиҷаҳои фаннӣ</h3>
+        </div>
+        <div id="student-marks-table" class="table"></div>
+        <section class="grid">
+          <div class="card">
+            <div class="card-header"><h3>Графики пешрафт</h3></div>
+            <canvas id="student-progress-chart"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Пешгӯии GPA</h3></div>
+            <canvas id="student-forecast-chart"></canvas>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">UA</div>
+      <div>
+        <div class="brand-title">Пешгӯӣ</div>
+        <div class="brand-sub">Пешгӯии қабул ва модели хатари тарк</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="nav-toggle" class="nav-toggle">Меню</button>
+      <span id="login-status" class="status-pill">Меҳмон</span>
+      <button id="open-login">Воридшавӣ</button>
+      <button id="theme-toggle">Ивази ранг</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-title">Навигатсия</div>
+      <a href="/dashboard">Таҳлил</a>
+      <a href="/dashboard/visualization">Визуализатсия</a>
+      <a href="/dashboard/forecasting">Пешгӯӣ</a>
+      <a href="/dashboard/risk">Хатар</a>
+      <a href="/dashboard/data">Воридкунии маълумот</a>
+      <hr />
+      <a href="#sec-filters">Филтрҳо</a>
+      <a href="#sec-forecast">Қабул</a>
+      <a href="#sec-admission">Қабулшавӣ</a>
+      <a href="#sec-models">Муқоисаи моделҳо</a>
+      <a href="#sec-scenarios">Сенарияҳо</a>
+      <a href="#sec-risk">Хатари тарк</a>
+    </aside>
+
+    <div class="content-wrap">
+      <section class="filters" id="sec-filters">
+        <div class="filter-group">
+          <label>Сол</label>
+          <select id="filter-year">
+            <option value="">Ҳама</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Семестр</label>
+          <select id="filter-semester">
+            <option value="">Ҳама</option>
+            <option value="1">S1</option>
+            <option value="2">S2</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Факултет</label>
+          <select id="filter-faculty"></select>
+        </div>
+        <div class="filter-group">
+          <label>Кафедра</label>
+          <select id="filter-department"></select>
+        </div>
+        <div class="filter-group">
+          <label>Ихтисос</label>
+          <select id="filter-group"></select>
+        </div>
+        <div class="filter-group">
+          <label>Соли таҳсил</label>
+          <select id="filter-course">
+            <option value="">Ҳама</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Шакли таҳсил</label>
+          <select id="filter-form">
+            <option value="">Ҳама</option>
+            <option value="full-time">Рӯзона</option>
+            <option value="part-time">Ғоибона</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Ҳолат</label>
+          <select id="filter-status">
+            <option value="">Ҳама</option>
+            <option value="active">Фаъол</option>
+            <option value="dropped">Тарккарда</option>
+            <option value="graduated">Хатмкарда</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <span class="filters-loading hidden">Навсозӣ...</span>
+          <button id="reset-filters">Тозакунӣ</button>
+        </div>
+      </section>
+
+      <main class="dashboard">
+        <section class="grid" id="sec-forecast">
+          <div class="card">
+            <div class="card-header">
+              <h3>Пешгӯии қабул</h3>
+              <select id="forecast-models" multiple size="4" title="Моделҳои пешгӯӣ">
+                <option value="linear_regression" selected>Регрессияи хаттӣ</option>
+                <option value="moving_average" selected>Миёнаи ҳаракатӣ</option>
+                <option value="exp_smoothing">Ҳамворкунии экспоненсиалӣ</option>
+                <option value="seasonal_naive" selected>Модели мавсимии содда</option>
+              </select>
+            </div>
+            <div class="risk-controls">
+              <label>Уфуқ
+                <select id="forecast-horizon">
+                  <option value="3">3</option>
+                  <option value="6" selected>6</option>
+                  <option value="9">9</option>
+                  <option value="12">12</option>
+                </select>
+              </label>
+              <label>Равзанаи таърих
+                <select id="forecast-history-window">
+                  <option value="4">4</option>
+                  <option value="6" selected>6</option>
+                  <option value="8">8</option>
+                  <option value="12">12</option>
+                </select>
+              </label>
+              <label>Равзанаи MA
+                <select id="forecast-ma-window">
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                </select>
+              </label>
+              <label>Алфа
+                <select id="forecast-alpha">
+                  <option value="0.2">0.2</option>
+                  <option value="0.4" selected>0.4</option>
+                  <option value="0.6">0.6</option>
+                  <option value="0.8">0.8</option>
+                </select>
+              </label>
+              <label>Таъхири мавсимӣ
+                <select id="forecast-seasonal-lag">
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                </select>
+              </label>
+            </div>
+            <canvas id="enrollment-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="grid" id="sec-admission">
+          <div class="card">
+            <div class="card-header">
+              <h3>Пешгӯии қабулшавӣ</h3>
+            </div>
+            <div class="risk-controls">
+              <label>Санҷиши охирин
+                <input id="adm-latest-score" type="number" min="0" max="100" value="78" />
+              </label>
+              <label>Санҷиши қаблӣ
+                <input id="adm-previous-score" type="number" min="0" max="100" value="72" />
+              </label>
+              <label>Аризаҳо
+                <input id="adm-applications" type="number" min="0" value="1200" />
+              </label>
+              <label>Ҷойҳо
+                <input id="adm-seats" type="number" min="1" value="300" />
+              </label>
+              <label>Баллҳои гузариш (CSV)
+                <input id="adm-historical-pass-scores" value="68,70,71,69,72" />
+              </label>
+              <label>Ҳадди гузариш
+                <input id="adm-passing-threshold" type="number" min="40" max="95" value="65" />
+              </label>
+              <label>Вазни фан
+                <input id="adm-subject-weight" type="number" step="0.01" min="0.5" max="1.5" value="1.05" />
+              </label>
+              <label>Коэфф. минтақа
+                <input id="adm-regional-coef" type="number" step="0.01" min="0.5" max="1.5" value="0.97" />
+              </label>
+              <label>Индекси эътимод
+                <input id="adm-confidence-index" type="number" step="0.01" min="0" max="1" value="0.81" />
+              </label>
+            </div>
+            <section class="kpis" id="admission-kpis"></section>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Омилҳои қабул</h3>
+            </div>
+            <div id="admission-factors-table" class="table"></div>
+          </div>
+        </section>
+
+        <section class="grid" id="sec-models">
+          <div class="card">
+            <div class="card-header">
+              <h3>Муқоисаи моделҳо</h3>
+            </div>
+            <div id="forecast-model-summary" class="table"></div>
+          </div>
+        </section>
+
+        <section class="grid" id="sec-scenarios">
+          <div class="card">
+            <div class="card-header">
+              <h3>Сенарияҳои пешгӯӣ</h3>
+            </div>
+            <div id="forecast-scenarios" class="table"></div>
+          </div>
+        </section>
+
+        <section class="card" id="sec-risk">
+          <div class="card-header">
+            <h3>Донишҷӯёни зери хатар</h3>
+          </div>
+          <div class="risk-controls">
+            <input id="risk-search" placeholder="Ҷустуҷӯ: ID ё ном" />
+            <select id="risk-level-filter">
+              <option value="all">Ҳама сатҳҳо</option>
+              <option value="high">Баланд</option>
+              <option value="medium">Миёна</option>
+              <option value="low">Паст</option>
+              <option value="unknown">Номаълум</option>
+            </select>
+            <select id="risk-page-size">
+              <option value="20">20 / саҳифа</option>
+              <option value="50" selected>50 / саҳифа</option>
+              <option value="100">100 / саҳифа</option>
+            </select>
+            <select id="risk-sort-by">
+              <option value="probability">Ҷудо: Хатар</option>
+              <option value="avg_gpa">Ҷудо: GPA</option>
+              <option value="fail_pct">Ҷудо: F %</option>
+              <option value="student_id">Ҷудо: ID</option>
+              <option value="full_name">Ҷудо: Ном</option>
+            </select>
+            <select id="risk-sort-dir">
+              <option value="desc">Коҳишёбанда</option>
+              <option value="asc">Афзоишёбанда</option>
+            </select>
+            <div class="risk-pager">
+              <button id="risk-prev">Қаблӣ</button>
+              <span id="risk-page-info" class="muted">1 / 1</span>
+              <button id="risk-next">Баъдӣ</button>
+            </div>
+          </div>
+          <div id="risk-table" class="table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
+

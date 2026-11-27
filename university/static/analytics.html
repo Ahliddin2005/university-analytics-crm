@@ -1,0 +1,182 @@
+﻿<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Таҳлил</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/js/api.js" defer></script>
+  <script src="/static/js/charts.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Воридшавӣ</h2>
+      <p class="muted">Барои дидани таҳлил ворид шавед.</p>
+      <label for="login-user">Номи корбар</label>
+      <input id="login-user" placeholder="admin" value="admin" />
+      <label for="login-pass">Рамз</label>
+      <input id="login-pass" type="password" placeholder="admin123" value="admin123" />
+      <button id="login-btn" class="primary">Ворид шудан</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">UA</div>
+      <div>
+        <div class="brand-title">Таҳлил</div>
+        <div class="brand-sub">Нишондиҳандаҳо, ҷадвалҳои боло, когортҳо ва матритсаи кафедраҳо</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="nav-toggle" class="nav-toggle">Меню</button>
+      <span id="login-status" class="status-pill">Меҳмон</span>
+      <button id="open-login">Воридшавӣ</button>
+      <button id="theme-toggle">Ивази ранг</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-title">Навигатсия</div>
+      <a href="/dashboard">Таҳлил</a>
+      <a href="/dashboard/visualization">Визуализатсия</a>
+      <a href="/dashboard/forecasting">Пешгӯӣ</a>
+      <a href="/dashboard/risk">Хатар</a>
+      <a href="/dashboard/data">Воридкунии маълумот</a>
+      <hr />
+      <a href="#sec-filters">Филтрҳо</a>
+      <a href="#kpi-cards">Нишондиҳандаҳо</a>
+      <a href="#sec-heat">Ҳитмап</a>
+      <a href="#sec-top">Ҷадвалҳои боло</a>
+      <a href="#sec-cohorts">Когортҳо</a>
+    </aside>
+
+    <div class="content-wrap">
+      <section class="filters" id="sec-filters">
+        <div class="filter-group">
+          <label>Сол</label>
+          <select id="filter-year">
+            <option value="">Ҳама</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Семестр</label>
+          <select id="filter-semester">
+            <option value="">Ҳама</option>
+            <option value="1">S1</option>
+            <option value="2">S2</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Факултет</label>
+          <select id="filter-faculty"></select>
+        </div>
+        <div class="filter-group">
+          <label>Кафедра</label>
+          <select id="filter-department"></select>
+        </div>
+        <div class="filter-group">
+          <label>Ихтисос</label>
+          <select id="filter-group"></select>
+        </div>
+        <div class="filter-group">
+          <label>Соли таҳсил</label>
+          <select id="filter-course">
+            <option value="">Ҳама</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Шакли таҳсил</label>
+          <select id="filter-form">
+            <option value="">Ҳама</option>
+            <option value="full-time">Рӯзона</option>
+            <option value="part-time">Ғоибона</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Ҳолат</label>
+          <select id="filter-status">
+            <option value="">Ҳама</option>
+            <option value="active">Фаъол</option>
+            <option value="dropped">Хориҷшуда</option>
+            <option value="graduated">Хатмкарда</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <span class="filters-loading hidden">Навсозӣ...</span>
+          <button id="reset-filters">Тозакунӣ</button>
+        </div>
+      </section>
+
+      <main class="dashboard">
+        <section class="kpis" id="kpi-cards"></section>
+
+        <section class="grid" id="sec-heat">
+          <div class="card">
+            <div class="card-header">
+              <h3>Ҳитмапи кафедраҳо</h3>
+            </div>
+            <div id="heatmap-table" class="table"></div>
+          </div>
+        </section>
+
+        <section class="grid" id="sec-top">
+          <div class="card">
+            <div class="card-header">
+              <h3>Факултетҳои беҳтарин аз рӯи GPA</h3>
+            </div>
+            <div id="top-faculties" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Ихтисосҳои боло аз рӯи хатар</h3>
+            </div>
+            <div id="top-groups" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Фанҳо аз рӯи супоридани такрорӣ</h3>
+            </div>
+            <div id="top-subjects" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Фанҳо бо GPA паст</h3>
+            </div>
+            <div id="top-subjects-low-gpa" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Кафедраҳо аз рӯи % хориҷ</h3>
+            </div>
+            <div id="top-departments-dropout" class="table"></div>
+          </div>
+        </section>
+
+        <section class="card" id="sec-cohorts">
+          <div class="card-header">
+            <h3>Когортҳо</h3>
+          </div>
+          <div id="cohorts-table" class="table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+

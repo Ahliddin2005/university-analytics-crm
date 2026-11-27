@@ -1,0 +1,334 @@
+﻿<!doctype html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>РџР°РЅРµР»Рё С‚Р°С…Р»РёР»РёРё РґРѕРЅРёС€РіРѕС…</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="/static/js/api.js" defer></script>
+  <script src="/static/js/charts.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Р’РѕСЂРёРґС€Р°РІРё</h2>
+      <p class="muted">Р‘Р°СЂРѕРё РґРёРґР°РЅРё РїР°РЅРµР», Р±Р° СЃРёСЃС‚РµРјР° РІРѕСЂРёРґ С€Р°РІРµРґ.</p>
+      <label for="login-user">РќРѕРјРё РєРѕСЂР±Р°СЂ</label>
+      <input id="login-user" placeholder="admin" value="admin" />
+      <label for="login-pass">Р Р°РјР·</label>
+      <input id="login-pass" type="password" placeholder="admin123" value="admin123" />
+      <button id="login-btn" class="primary">Р’РѕСЂРёРґ С€СѓРґР°РЅ</button>
+    </div>
+  </div>
+
+  <div id="student-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2>РџСЂРѕС„РёР»Рё РґРѕРЅРёС€Т·УЇ</h2>
+        <button id="student-close">РџУЇС€РёРґР°РЅ</button>
+      </div>
+      <div id="student-loading" class="muted">Р‘РѕСЂРіРёСЂУЈ...</div>
+      <div id="student-content" class="hidden">
+        <div id="student-summary" class="student-summary"></div>
+        <div class="card-header">
+          <h3>РќР°С‚РёТ·Р°ТіРѕРё С„Р°РЅРЅУЈ</h3>
+        </div>
+        <div id="student-marks-table" class="table"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">UA</div>
+      <div>
+        <div class="brand-title">РўР°С…Р»РёР»Рё РґРѕРЅРёС€РіРѕС…</div>
+        <div class="brand-sub">РџРµС€РіСѓРё РІР° РјСѓРІР°С„С„Р°РєРёСЏС‚Рё РґРѕРЅРёС€С‡СѓС‘РЅ</div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="nav-toggle" class="nav-toggle">РњРµРЅСЋ</button>
+      <span id="login-status" class="status-pill">РњРµС…РјРѕРЅ</span>
+      <button id="open-login">Р’РѕСЂРёРґС€Р°РІРё</button>
+      <button id="theme-toggle">РРІР°Р·Рё СЂР°РЅРі</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-title">РќР°РІРёРіР°С‚СЃРёСЏ</div>
+      <a href="/dashboard/analytics">Analytics</a>
+      <a href="/dashboard/visualization">Visualization</a>
+      <a href="/dashboard/forecasting">Forecasting</a>
+      <a href="/dashboard/risk">Risk</a>
+      <a href="/dashboard/data">Data Entry</a>
+      <hr />
+      <a href="#sec-filters">Р¤РёР»С‚СЂТіРѕ</a>
+      <a href="#kpi-cards">KPI</a>
+      <a href="#sec-charts">Р“СЂР°С„РёРєТіРѕ</a>
+      <a href="#sec-heat-forecast">Heatmap РІР° Forecast</a>
+      <a href="#sec-top">Top Т·Р°РґРІР°Р»ТіРѕ</a>
+      <a href="#sec-risk">Р РёСЃРє (РёРЅ СЃР°ТіРёС„Р°)</a>
+      <a href="#sec-data-entry">Р’РІРѕРґ (РёРЅ СЃР°ТіРёС„Р°)</a>
+      <a href="#sec-cohorts">РљРѕРіРѕСЂС‚ТіРѕ</a>
+    </aside>
+
+    <div class="content-wrap">
+      <section class="filters" id="sec-filters">
+        <div class="filter-group">
+          <label>РЎРѕР»</label>
+          <select id="filter-year">
+            <option value="">РҐР°РјР°</option>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>РЎРµРјРµСЃС‚СЂ</label>
+          <select id="filter-semester">
+            <option value="">РҐР°РјР°</option>
+            <option value="1">S1</option>
+            <option value="2">S2</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Р¤Р°РєСѓР»С‚РµС‚</label>
+          <select id="filter-faculty"></select>
+        </div>
+        <div class="filter-group">
+          <label>РљР°С„РµРґСЂР°</label>
+          <select id="filter-department"></select>
+        </div>
+        <div class="filter-group">
+          <label>РС…С‚РёСЃРѕСЃ</label>
+          <select id="filter-group"></select>
+        </div>
+        <div class="filter-group">
+          <label>РЎРѕР»Рё С‚Р°С…СЃРёР»</label>
+          <select id="filter-course">
+            <option value="">РҐР°РјР°</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>РЁР°РєР»Рё С‚Р°С…СЃРёР»</label>
+          <select id="filter-form">
+            <option value="">РҐР°РјР°</option>
+            <option value="full-time">Р СѓР·РѕРЅР°</option>
+            <option value="part-time">Р“РѕРёР±РѕРЅР°</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>РҐРѕР»Р°С‚</label>
+          <select id="filter-status">
+            <option value="">РҐР°РјР°</option>
+            <option value="active">Р¤Р°СЉРѕР»</option>
+            <option value="dropped">РўР°СЂРєРєР°СЂРґР°</option>
+            <option value="graduated">РҐР°С‚РјРєР°СЂРґР°</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button id="apply-filters">РўР°С‚Р±РёРє</button>
+          <button id="reset-filters">РўРѕР·Р°РєСѓРЅРё</button>
+        </div>
+      </section>
+
+      <main class="dashboard">
+        <section class="kpis" id="kpi-cards"></section>
+
+        <section class="grid" id="sec-charts">
+          <div class="card">
+            <div class="card-header">
+              <h3>РўР°РєСЃРёРјРѕС‚Рё РґРѕРЅРёС€С‡СѓС‘РЅ</h3>
+              <select id="distribution-by">
+                <option value="faculty">РђР· СЂСѓРё С„Р°РєСѓР»С‚РµС‚</option>
+                <option value="form">РђР· СЂСѓРё С€Р°РєР»Рё С‚Р°С…СЃРёР»</option>
+                <option value="course">РђР· СЂСѓРё СЃРѕР»Рё С‚Р°С…СЃРёР»</option>
+              </select>
+            </div>
+            <canvas id="distribution-chart"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>РљР°Р±СѓР» РІР° С‚Р°СЂРє</h3>
+              <select id="timeseries-metric">
+                <option value="admissions">РљР°Р±СѓР»</option>
+                <option value="dropouts">РўР°СЂРє</option>
+              </select>
+            </div>
+            <canvas id="timeseries-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="grid" id="sec-heat-forecast">
+          <div class="card">
+            <div class="card-header">
+              <h3>Р§Р°РґРІР°Р»Рё РєР°С„РµРґСЂР°С…Рѕ</h3>
+            </div>
+            <div id="heatmap-table" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>РџРµС€РіСѓРёРё РєР°Р±СѓР»</h3>
+            </div>
+            <canvas id="enrollment-chart"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>РўСЂРµРЅРґ GPA РІР° %F</h3>
+            </div>
+            <canvas id="semester-metrics-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="grid" id="sec-top">
+          <div class="card">
+            <div class="card-header">
+              <h3>Р¤Р°РєСѓР»С‚РµС‚С…РѕРё Р±РµС…С‚Р°СЂРёРЅ Р°Р· СЂСѓРё GPA</h3>
+            </div>
+            <div id="top-faculties" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>РС…С‚РёСЃРѕСЃС…РѕРё Р·РµСЂРё С…Р°С‚Р°СЂ</h3>
+            </div>
+            <div id="top-groups" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Р¤Р°РЅС…Рѕ Р±Рѕ РґСѓР±РѕСЂР°СЃСѓРїРѕСЂРё</h3>
+            </div>
+            <div id="top-subjects" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Р¤Р°РЅС…РѕРё СЃСѓСЃС‚ (GPA РїР°СЃС‚)</h3>
+            </div>
+            <div id="top-subjects-low-gpa" class="table"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>РљР°С„РµРґСЂР°С…Рѕ Р±Рѕ % С‚Р°СЂРєРё Р±Р°Р»Р°РЅРґ</h3>
+            </div>
+            <div id="top-departments-dropout" class="table"></div>
+          </div>
+        </section>
+
+        <section class="card" id="sec-risk">
+          <div class="card-header">
+            <h3>Р”РѕРЅРёС€С‡СѓС‘РЅРё Р·РµСЂРё С…Р°С‚Р°СЂ</h3>
+          </div>
+          <div class="risk-controls">
+            <input id="risk-search" placeholder="Justuju: ID yo FIO" />
+            <select id="risk-level-filter">
+              <option value="all">Hama sathho</option>
+              <option value="high">Baland</option>
+              <option value="medium">Miyona</option>
+              <option value="low">Past</option>
+              <option value="unknown">No-data</option>
+            </select>
+            <select id="risk-page-size">
+              <option value="20">20 / sahifa</option>
+              <option value="50" selected>50 / sahifa</option>
+              <option value="100">100 / sahifa</option>
+            </select>
+            <select id="risk-sort-by">
+              <option value="probability">Sort: Hatar</option>
+              <option value="avg_gpa">Sort: GPA</option>
+              <option value="fail_pct">Sort: F %</option>
+              <option value="student_id">Sort: ID</option>
+              <option value="full_name">Sort: Nom</option>
+            </select>
+            <select id="risk-sort-dir">
+              <option value="desc">DESC</option>
+              <option value="asc">ASC</option>
+            </select>
+            <div class="risk-pager">
+              <button id="risk-prev">Prev</button>
+              <span id="risk-page-info" class="muted">1 / 1</span>
+              <button id="risk-next">Next</button>
+            </div>
+          </div>
+          <div id="risk-table" class="table"></div>
+        </section>
+
+        <section class="card" id="sec-data-entry">
+          <div class="card-header">
+            <h3>Р’РѕСЂРёРґРєСѓРЅРёРё РјР°СЉР»СѓРјРѕС‚ТіРѕ</h3>
+          </div>
+          <div class="grid data-entry-grid">
+            <div class="card">
+              <div class="card-header"><h3>РР»РѕРІР°Рё РґРѕРЅРёС€Т·УЇ</h3></div>
+              <div class="form-grid">
+                <input id="new-student-id" type="number" placeholder="Student ID" />
+                <input id="new-student-name" placeholder="РќРѕРјСѓ РЅР°СЃР°Р±" />
+                <select id="new-student-status">
+                  <option value="С„Р°СЉРѕР»">Р¤Р°СЉРѕР»</option>
+                  <option value="С…Р°С‚РјРєР°СЂРґР°">РҐР°С‚РјРєР°СЂРґР°</option>
+                  <option value="С…РѕСЂРёТ·">РўР°СЂРєРєР°СЂРґР°</option>
+                </select>
+                <select id="new-student-type">
+                  <option value="СЂРѕР№РіРѕРЅ">Р РѕР№РіРѕРЅ</option>
+                  <option value="РїСѓР»Р°РєУЈ">РџСѓР»Р°РєУЈ</option>
+                </select>
+                <select id="new-student-form">
+                  <option value="СЂУЇР·РѕРЅР°">Р УЇР·РѕРЅР°</option>
+                  <option value="С„РѕСЃРёР»Р°РІУЈ">Р¤РѕСЃРёР»Р°РІУЈ</option>
+                </select>
+                <select id="new-student-speciality">
+                  <option value="">РС…С‚РёСЃРѕСЃ</option>
+                </select>
+                <button id="save-student">РЎР°Р±С‚Рё РґРѕРЅРёС€Т·УЇ</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>РР»РѕРІР°Рё Р±Р°ТіРѕ</h3></div>
+              <div class="form-grid">
+                <input id="new-mark-student-id" type="number" placeholder="Student ID" />
+                <select id="new-mark-subject">
+                  <option value="">Р¤Р°РЅ</option>
+                </select>
+                <select id="new-mark-semester">
+                  <option value="">РЎРµРјРµСЃС‚СЂ</option>
+                </select>
+                <select id="new-mark-grade">
+                  <option value="A">A</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B">B</option>
+                  <option value="B-">B-</option>
+                  <option value="C+">C+</option>
+                  <option value="C">C</option>
+                  <option value="C-">C-</option>
+                  <option value="D+">D+</option>
+                  <option value="D">D</option>
+                  <option value="D-">D-</option>
+                  <option value="F">F</option>
+                </select>
+                <button id="save-mark">РЎР°Р±С‚Рё Р±Р°ТіРѕ</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="sec-cohorts">
+          <div class="card-header">
+            <h3>РљРѕРіРѕСЂС‚С…Рѕ</h3>
+          </div>
+          <div id="cohorts-table" class="table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
+
