@@ -20,7 +20,63 @@ The author supplied screenshots and exported PDF reports from a running local in
 - Data entry: student and grade entry forms, with displayed validation rules.
 - PDF export: analytics, visualization, forecasting, risk and data-entry reports.
 
-These are illustrative outputs, not actual university results or validated predictions. The dashboard student count and cohort active count differ (2,648 vs. 2,629); metric definitions and repeated semester dropout counts require reconciliation before operational use. A screenshot and report gallery has been prepared for upload.
+These are illustrative outputs, not actual university results or validated predictions. The dashboard student count and cohort active count differ (2,648 vs. 2,629); metric definitions and repeated semester dropout counts require reconciliation before operational use. The screenshots and report gallery below document the local demonstration.
+
+## Screenshots
+
+### Academic KPI dashboard
+
+![Academic KPI dashboard](docs/screenshots/02-kpi-dashboard.png)
+
+Overview of example admissions, GPA, dropout and graduation indicators.
+
+### Application entry and authentication
+
+![Application entry and authentication](docs/screenshots/01-login.png)
+
+Tajik-language landing page and sign-in interface.
+
+### Cohort and department analysis
+
+![Cohort and department analysis](docs/screenshots/03-cohort-analysis.png)
+
+Comparison of subject GPA, department dropout indicators and cohort status.
+
+### Student and grade management
+
+![Student and grade management](docs/screenshots/04-data-entry.png)
+
+Data entry forms and validation guidance.
+
+### Student risk monitoring
+
+![Student risk monitoring](docs/screenshots/05-student-risk-list.png)
+
+Searchable synthetic student records with risk indicators; identifying fields masked.
+
+### Individual student profile
+
+![Individual student profile](docs/screenshots/06-student-profile.png)
+
+Academic record and summary metrics with identifying fields masked.
+
+### Student progress and GPA forecasting
+
+![Student progress and GPA forecasting](docs/screenshots/07-gpa-forecast.png)
+
+Semester performance and illustrative future GPA estimates.
+
+## Sample PDF reports
+
+The following exports use synthetic demonstration data, not actual institutional outcomes.
+
+- [Academic analytics](docs/reports/analytics.pdf)
+- [Data visualization](docs/reports/visualization.pdf)
+- [Forecasting and scenario analysis](docs/reports/forecast.pdf)
+- [Student risk report (masked identifiers)](docs/reports/student-risk-anonymized.pdf)
+- [Data entry and validation](docs/reports/data.pdf)
+
+[Full demonstration index](docs/README.md)
 
 ## Technology
 Go · Gin · MySQL/MariaDB · JWT · HTML/CSS/JavaScript.
