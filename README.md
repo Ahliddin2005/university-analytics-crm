@@ -9,6 +9,19 @@ A Go-based university analytics and management prototype that brings academic re
 - Linear regression and moving-average forecasting methods.
 - Student and mark entry endpoints, JWT authentication and role-related logic.
 
+## Local demonstration
+
+The author supplied screenshots and exported PDF reports from a running local instance using synthetic data. The interface is in Tajik.
+
+- KPI dashboard: 3,800 example admissions, average GPA 2.14 and a displayed dropout rate of 10.87%.
+- Visualizations: faculty comparisons, student status distributions, failure rates and risk by GPA range.
+- Forecasting: comparison of forecast methods, scenario tables and semester trends.
+- Student-level analytics: searchable risk list, individual academic record and GPA trend/forecast.
+- Data entry: student and grade entry forms, with displayed validation rules.
+- PDF export: analytics, visualization, forecasting, risk and data-entry reports.
+
+These are illustrative outputs, not actual university results or validated predictions. The dashboard student count and cohort active count differ (2,648 vs. 2,629); metric definitions and repeated semester dropout counts require reconciliation before operational use. A screenshot and report gallery has been prepared for upload.
+
 ## Technology
 Go · Gin · MySQL/MariaDB · JWT · HTML/CSS/JavaScript.
 
